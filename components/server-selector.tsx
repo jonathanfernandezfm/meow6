@@ -21,16 +21,16 @@ export default function ServerSelector({ guilds }: ComponentProps) {
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
 			<PopoverTrigger asChild>
-				<Button variant='outline' role='combobox' aria-expanded={open} className='justify-between h-30 p-0'>
+				<Button variant='outline' role='combobox' aria-expanded={open} className='justify-between h-30 p-0 w-full'>
 					{value ? (
-						<ServerAvatar guild={guilds.find((guild) => guild.name === value)!} />
+						<ServerAvatar guild={guilds.find((guild) => guild.id === value)!} />
 					) : (
-						<div className='px-4 py-2 w-[200px] h-[40px] text-left flex items-center'>Select server...</div>
+						<div className='px-4 py-2 w-full h-[40px] text-left flex items-center'>Select server...</div>
 					)}
 					<CaretSortIcon className='ml-2 h-4 w-4 shrink-0 opacity-50' />
 				</Button>
 			</PopoverTrigger>
-			<PopoverContent side='bottom' className='p-0 max-h-[500px] w-[226px]'>
+			<PopoverContent side='bottom' className='p-0 max-h-[500px]'>
 				<Command>
 					<CommandInput placeholder='Search server...' className='h-9' />
 					<CommandEmpty>No server found.</CommandEmpty>
@@ -39,7 +39,7 @@ export default function ServerSelector({ guilds }: ComponentProps) {
 							{guilds.map((guild) => (
 								<CommandItem
 									key={guild.id}
-									value={guild.name}
+									value={guild.id}
 									onSelect={(currentValue) => {
 										setValue(currentValue === value ? '' : currentValue);
 										setOpen(false);

@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font';
 import AuthProvider from '@/components/auth/auth-provider';
 import { ThemeProvider } from '@/components/theme-provider';
+import Navbar from '@/components/nav-bar';
+import Header from '@/components/header';
 
 export const metadata: Metadata = {
 	title: 'Create Next App',
@@ -13,12 +15,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 	return (
 		<html lang='en'>
 			<AuthProvider>
-				<ThemeProvider attribute='class' defaultTheme='system' enableSystem>
-					<body className={`${GeistSans.className} bg-zinc-950 text-white`}>
-						<nav></nav>
-						<main className='flex min-h-screen flex-col items-center justify-between p-24'>{children}</main>
-					</body>
-				</ThemeProvider>
+				<body className={`${GeistSans.className} bg-zinc-950 text-white h-full flex overflow-hidden`}>
+					<ThemeProvider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange>
+						<Header />
+						<main className='flex h-screen items-center pt-20 w-full'>
+							<Navbar />
+							<section className='flex-1 p-6 h-full'>{children}</section>
+						</main>
+					</ThemeProvider>
+				</body>
 			</AuthProvider>
 		</html>
 	);

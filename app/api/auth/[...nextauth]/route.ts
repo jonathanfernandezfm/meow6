@@ -16,9 +16,15 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async session({ session, token, user }) {
+    async session({ session, token }) {
       session = Object.assign({}, session, { accessToken: token.accessToken });
       return session
+    },
+    async jwt({ token, account, profile }) {
+      if (account) {
+        token = Object.assign({}, token, { accessToken: account.access_token });
+      }
+      return token
     }
   },
 };
