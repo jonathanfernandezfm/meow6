@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Meow6
 
-## Getting Started
+![Web application](https://img.shields.io/badge/Web_application-1f6feb?style=flat-square)
+![Experiment](https://img.shields.io/badge/Experiment-9a6700?style=flat-square)
+![No longer maintained](https://img.shields.io/badge/No_longer_maintained-6e7781?style=flat-square)
+![2023](https://img.shields.io/badge/2023-6e7781?style=flat-square)
 
-First, run the development server:
+The start of a web dashboard for managing a Discord moderation bot. Server admins would sign in with Discord and pick one of their servers to configure.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+> [!NOTE]
+> This project is no longer maintained and was never finished. Only the sign-in, the layout and the navigation were built. The settings pages are empty placeholders.
+
+## What it does
+
+- Signs users in with Discord (OAuth2) and requests their server list.
+- Has a server selector with a searchable list and server avatars.
+- Has a sidebar grouped into moderation and roles sections, with pages for Premium, Moderation, Ban/Kick, Anti-Spam, Reactions, Auto-Role, Welcome, Giveaway, Games, Quiz and Survey.
+- Switches between light and dark themes.
+
+## How it was built
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 13 (App Router), React 18, TypeScript |
+| Auth | NextAuth 4 with the Discord provider (`identify` and `guilds` scopes) |
+| Styling | Tailwind CSS 3, Radix UI, shadcn-style components, `next-themes` |
+| Discord | `discord.js` 14 types for the guild list |
+
+Sign-in keeps the Discord access token in the session so the dashboard can call Discord on behalf of the user. The feature pages are each a heading only. The git history covers two days, ending once the navigation was in place.
+
+```
+app/            pages, one folder per bot feature
+app/api/auth/   NextAuth Discord setup
+components/     header, nav bar, server selector
+components/ui/  shadcn-style primitives
+lib/            class name helper
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Then open http://localhost:3000.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Sign-in needs a Discord application and two environment variables: `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`. NextAuth also expects `NEXTAUTH_SECRET` and `NEXTAUTH_URL` outside local development.
